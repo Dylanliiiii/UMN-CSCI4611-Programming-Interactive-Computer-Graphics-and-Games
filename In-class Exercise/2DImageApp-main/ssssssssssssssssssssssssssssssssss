@@ -1,0 +1,173 @@
+//模糊
+blur(image: Image): void {  
+    const kernel = [  
+        [1 / 9, 1 / 9, 1 / 9],  
+        [1 / 9, 1 / 9, 1 / 9],  
+        [1 / 9, 1 / 9, 1 / 9]  
+    ];  
+
+    const width = image.width;  
+    const height = image.height;  
+    const copy = image.clone();  
+
+    for (let i = 0; i < width; i++) {  
+        for (let j = 0; j < height; j++) {  
+            let r = 0, g = 0, b = 0;  
+
+            for (let ki = 0; ki < 3; ki++) {  
+                for (let kj = 0; kj < 3; kj++) {  
+                    const x = i + ki - 1;  
+                    const y = j + kj - 1;  
+
+                    if (x >= 0 && x < width && y >= 0 && y < height) {  
+                        const pixel = copy.getPixel(x, y);  
+                        const weight = kernel[ki][kj];  
+
+                        r += pixel.r * weight;  
+                        g += pixel.g * weight;  
+                        b += pixel.b * weight;  
+                    }  
+                }  
+            }  
+
+            const newPixel = {  
+                r: Math.min(Math.max(r, 0), 1.0),  
+                g: Math.min(Math.max(g, 0), 1.0),  
+                b: Math.min(Math.max(b, 0), 1.0)  
+            };  
+
+            image.setPixel(i, j, newPixel);  
+        }  
+    }  
+} 
+
+//运动模糊
+motionBlur(image: Image): void {  
+    const kernel = [  
+        [1 / 5, 0, 0],  
+        [0, 1 / 5, 0],  
+        [0, 0, 1 / 5]  
+    ];  
+
+    const width = image.width;  
+    const height = image.height;  
+    const copy = image.clone();  
+
+    for (let i = 0; i < width; i++) {  
+        for (let j = 0; j < height; j++) {  
+            let r = 0, g = 0, b = 0;  
+
+            for (let ki = 0; ki < 3; ki++) {  
+                for (let kj = 0; kj < 3; kj++) {  
+                    const x = i + ki - 1;  
+                    const y = j + kj - 1;  
+
+                    if (x >= 0 && x < width && y >= 0 && y < height) {  
+                        const pixel = copy.getPixel(x, y);  
+                        const weight = kernel[ki][kj];  
+
+                        r += pixel.r * weight;  
+                        g += pixel.g * weight;  
+                        b += pixel.b * weight;  
+                    }  
+                }  
+            }  
+
+            const newPixel = {  
+                r: Math.min(Math.max(r, 0), 1.0),  
+                g: Math.min(Math.max(g, 0), 1.0),  
+                b: Math.min(Math.max(b, 0), 1.0)  
+            };  
+
+            image.setPixel(i, j, newPixel);  
+        }  
+    }  
+}  
+
+//锐化
+sharpen(image: Image): void {  
+    const kernel = [  
+        [0, -1, 0],  
+        [-1, 5, -1],  
+        [0, -1, 0]  
+    ];  
+
+    const width = image.width;  
+    const height = image.height;  
+    const copy = image.clone();  
+
+    for (let i = 0; i < width; i++) {  
+        for (let j = 0; j < height; j++) {  
+            let r = 0, g = 0, b = 0;  
+
+            for (let ki = 0; ki < 3; ki++) {  
+                for (let kj = 0; kj < 3; kj++) {  
+                    const x = i + ki - 1;  
+                    const y = j + kj - 1;  
+
+                    if (x >= 0 && x < width && y >= 0 && y < height) {  
+                        const pixel = copy.getPixel(x, y);  
+                        const weight = kernel[ki][kj];  
+
+                        r += pixel.r * weight;  
+                        g += pixel.g * weight;  
+                        b += pixel.b * weight;  
+                    }  
+                }  
+            }  
+
+            const newPixel = {  
+                r: Math.min(Math.max(r, 0), 1.0),  
+                g: Math.min(Math.max(g, 0), 1.0),  
+                b: Math.min(Math.max(b, 0), 1.0)  
+            };  
+
+            image.setPixel(i, j, newPixel);  
+        }  
+    }  
+}  
+
+//边缘提取
+edgeDetect(image: Image): void {  
+    const kernel = [  
+        [-1, -1, -1],  
+        [-1, 8, -1],  
+        [-1, -1, -1]  
+    ];  
+    //this.applyKernel(image, kernel);  
+
+    //applyKernel(image: Image, kernel: number[][]): void {  
+    const width = image.width;  
+    const height = image.height;  
+    const copy = image.clone();  
+
+    for (let i = 0; i < width; i++) {  
+        for (let j = 0; j < height; j++) {  
+            let r = 0, g = 0, b = 0;  
+
+            for (let ki = 0; ki < 3; ki++) {  
+                for (let kj = 0; kj < 3; kj++) {  
+                    const x = i + ki - 1;  
+                    const y = j + kj - 1;  
+
+                    if (x >= 0 && x < width && y >= 0 && y < height) {  
+                        const pixel = copy.getPixel(x, y);  
+                        const weight = kernel[ki][kj];  
+
+                        r += pixel.r * weight;  
+                        g += pixel.g * weight;  
+                        b += pixel.b * weight;  
+                    }  
+                }  
+            }  
+
+            const newPixel = {  
+                r: Math.min(Math.max(r, 0), 1.0),  
+                g: Math.min(Math.max(g, 0), 1.0),  
+                b: Math.min(Math.max(b, 0), 1.0)  
+            };  
+
+            image.setPixel(i, j, newPixel);  
+        }  
+    }  
+}  

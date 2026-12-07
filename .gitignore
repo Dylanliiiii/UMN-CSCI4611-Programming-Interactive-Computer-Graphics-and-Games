@@ -1,0 +1,13 @@
+# Local dependencies, caches, and machine-specific files
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.idea/
+.pytest_cache/
+.mypy_cache/
+.cache/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
